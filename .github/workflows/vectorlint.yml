@@ -23,13 +23,11 @@ jobs:
       - name: Run VectorLint
         uses: TRocket-Labs/vectorlint-action@v1
         with:
-          llm_provider: ${{ secrets.LLM_PROVIDER }}
-          # Gemini
+          llm_provider: 'gemini'
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: ${{ secrets.GEMINI_MODEL }}
           gemini_temperature: ${{ secrets.GEMINI_TEMPERATURE }}
-          # Reviewdog options
-          reporter: github-pr-check
+          reporter: github-pr-review
           filter_mode: added
           fail_on_error: false
                 
